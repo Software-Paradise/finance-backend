@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "1PnMusdy3z3kJFb20XJZlQyucd+6dOyl5rSeyGNV9LkFUTO5IrPg4Gy6dJtAHPHLCA2oBBekVbhBWsazGTUmaA==",
+  "dgSpecHash": "43TPE9WW/FPNvGX/uRDoVdCOLI3UV8C29Ps+Fa9DUcjhMsaTo5JY6cad5C0o3KBlvDapLzGWRl3Vih9q+u3SvA==",
   "success": true,
-  "projectFilePath": "C:\\Proyectos\\Finances\\FinancesApi\\FinancesApi.csproj",
+  "projectFilePath": "C:\\Proyectos\\Finances\\Repositorios\\Backend\\FinancesApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\HP\\.nuget\\packages\\bouncycastle.netcore\\1.8.3\\bouncycastle.netcore.1.8.3.nupkg.sha512",
     "C:\\Users\\HP\\.nuget\\packages\\google.protobuf\\3.6.1\\google.protobuf.3.6.1.nupkg.sha512",
