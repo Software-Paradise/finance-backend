@@ -1,0 +1,31 @@
+{
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:54581",
+      "sslPort": 44356
+    }
+  },
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "launchBrowser": true,
+      "launchUrl": "api/AccountingAccounts",
+      "environmentVariables": {
+        "Secret": "lwwX1#SZF&x%Xzo5VkFchJFSIPCW9e%9b!hYCGlDMVfouZJ$5Y",
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "FinancesApi": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "api//AccountingAccounts",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:5001;http://localhost:5000"
+    }
+  }
+}
