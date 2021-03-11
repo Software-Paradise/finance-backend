@@ -82,6 +82,11 @@ namespace FinancesApi.Controllers
                 var result = await _signInManager.PasswordSignInAsync(userInfo.Email, userInfo.Password, isPersistent: false, lockoutOnFailure: false);
                 if (result.Succeeded)
                 {
+                    if (userInfo == null) 
+                    {
+                        ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                        return BadRequest(ModelState);
+                    }
                     return BuildToken(userInfo);
                 }
                 else
@@ -104,8 +109,8 @@ namespace FinancesApi.Controllers
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
             };
 
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Secret"]));
-            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+            //var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Secret"]));
+            //var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var expiration = DateTime.UtcNow.AddHours(1);
 
@@ -113,8 +118,8 @@ namespace FinancesApi.Controllers
                issuer: "yourdomain.com",
                audience: "yourdomain.com",
                claims,
-               expires: expiration,
-               signingCredentials: creds);
+               expires: expiration);/*,
+               signingCredentials: creds);*/
 
             return Ok(new
             {

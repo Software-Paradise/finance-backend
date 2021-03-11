@@ -39,7 +39,10 @@ namespace FinancesApi
                 options.AddPolicy(name: MyAllowSpecificOrigins,
                                   builder =>
                                   {
-                                      builder.WithOrigins("http://localhost:3000");
+                                      //builder.WithOrigins("http://localhost:3000");
+                                      //"FinnancesConnection": "server=10.115.192.4;database=Finnances;user=roy;password=roy 4321"
+                                      //"FinnancesConnection": "server=34.70.113.104;database=Finnances;user=roy;password=roy 4321"
+                                      builder.WithOrigins("*");
                                   });
             });
             services.AddControllers();
@@ -66,8 +69,8 @@ namespace FinancesApi
                      ValidateAudience = false,//Dejar True si se quiere validar esa clave
                      ValidateLifetime = true,
                      ValidateIssuerSigningKey = true,
-                     ValidIssuer = "http://localhost:3000",
-                     ValidAudience = "http://localhost:3000",
+                     //ValidIssuer = "http://localhost:3000",
+                     //ValidAudience = "http://localhost:3000",
                      IssuerSigningKey = new SymmetricSecurityKey(
                      Encoding.UTF8.GetBytes(Configuration["Secret"])),
                      ClockSkew = TimeSpan.Zero

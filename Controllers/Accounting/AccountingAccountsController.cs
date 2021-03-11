@@ -14,7 +14,7 @@ namespace FinancesApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public partial class AccountingAccountsController : ControllerBase
     {
         private readonly Context _context;
@@ -80,6 +80,7 @@ namespace FinancesApi.Controllers
         public async Task<ActionResult<AccountingAccount>> PostAccountingAccount(AccountingAccount accountingAccount)
         {
             _context.AccountingAcount.Add(accountingAccount);
+
             await _context.SaveChangesAsync();
 
             return CreatedAtAction("GetAccountingAccount", new { id = accountingAccount.Id }, accountingAccount);
