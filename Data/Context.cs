@@ -32,6 +32,27 @@ namespace FinancesApi.Data
         public DbSet<Registry> Registry { get; set; }
         public DbSet<Rucs> Rucs { get; set; }
 
+        //commerce
+
+        public DbSet<Brand> Brands { get; set; }
+        public DbSet<Family> Families { get; set; }
+        public DbSet<Group> Groups { get; set; }
+        public DbSet<Kardex> Kardices { get; set; }
+        public DbSet<Product> Products { get; set; }
+        public DbSet<SubGroup> SubGroups { get; set; }
+
+        //branchOfficeXCoin
+
+        public DbSet<BranchOfficeXCoin> BranchOfficeXCoins { get; set; }
+
+        //Roles controladores
+   
+        public DbSet<Permissions> Permissions { get; set; }
+        public DbSet<Endpoint> Endpoints { get; set; }
+        public DbSet<Controller> Controllers { get; set; }
+        public DbSet<Request> Requests { get; set; }
+
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -47,87 +68,39 @@ namespace FinancesApi.Data
 
             /*Configuro como quiero que se relacionen mis tablas en todas mis llaves foraneas*/
 
-            //modelBuilder.Entity<Company>()
-            //    .HasMany(c => c.Commerces)
-            //    .WithOne(c => c.Company);
-
             modelBuilder.Entity<Commerce>()
                 .HasOne(c => c.Company)
                 .WithMany(c => c.Commerces);
 
-            //modelBuilder.Entity<Commerce>()
-            //    .HasMany(c => c.AccountingAcounts)
-            //    .WithOne(c => c.Commerce);
-
-            modelBuilder.Entity<AccountingAccount>()
-                .HasOne(c => c.Commerce)
-                .WithMany(c => c.AccountingAcounts);
-
             //modelBuilder.Entity<AccountingAccount>()
-            //    .HasMany(c => c.Childrens)
-            //    .WithOne(c => c.FatherAccount)
-            //    .HasConstraintName("Parents");
+            //    .HasOne(c => c.Commerce)
+            //    .WithMany(c => c.AccountingAcounts);
 
             modelBuilder.Entity<AccountingAccount>()
                 .HasOne(c => c.FatherAccount)
                 .WithMany(c => c.Childrens)
                 .HasConstraintName("Sons");
 
-            //modelBuilder.Entity<Company>()
-            //    .HasMany(c => c.Rucs)
-            //    .WithOne(c => c.Company);
-
             modelBuilder.Entity<Rucs>()
                 .HasOne(c => c.Company)
                 .WithMany(c => c.Rucs);
 
-            //modelBuilder.Entity<Rucs>()
-            //    .HasMany(c=> c.BranchOffices)
-            //    .WithOne(c=> c.Rucs);
-
-            modelBuilder.Entity<BranchOffice>()
-                .HasOne(c => c.Rucs)
-                .WithMany(c => c.BranchOffices);
-
-            //modelBuilder.Entity<Country>()
-            //    .HasMany(c => c.Regions)
-            //    .WithOne(c => c.Country);
+            //modelBuilder.Entity<BranchOffice>()
+            //    .HasOne(c => c.Rucs)
+            //    .WithMany(c => c.BranchOffices);
 
             modelBuilder.Entity<Region>()
                 .HasOne(c => c.Country)
                 .WithMany(c => c.Regions);
 
-            //modelBuilder.Entity<Region>()
-            //    .HasMany(c => c.Cities)
-            //    .WithOne(c => c.Region);
-
             modelBuilder.Entity<City>()
                 .HasOne(c => c.Region)
                 .WithMany(c => c.Cities);
 
-            //modelBuilder.Entity<City>()
-            //    .HasMany(c => c.BranchOffices)
-            //    .WithOne(c => c.City);
 
             modelBuilder.Entity<BranchOffice>()
                 .HasOne(c => c.City)
                 .WithMany(c => c.BranchOffices);
-
-            //modelBuilder.Entity<AccountingAccount>()
-            //    .HasMany(c => c.Documents)
-            //    .WithOne(c => c.AccountingAccount);
-
-            modelBuilder.Entity<Document>()
-                .HasOne(c => c.AccountingAccount)
-                .WithMany(c => c.Documents);
-
-            //modelBuilder.Entity<AccountingAccount>()
-            //    .HasMany(c => c.Credits)
-            //    .WithOne(c => c.AccountCredit);
-
-            //modelBuilder.Entity<AccountingAccount>()
-            //    .HasMany(c => c.Debits)
-            //    .WithOne(c => c.AccountDebit);
 
             modelBuilder.Entity<CounterPart>()
                 .HasOne(c => c.AccountCredit)
@@ -141,9 +114,6 @@ namespace FinancesApi.Data
                 .HasForeignKey(c => c.AccountDebitId)
                 .HasConstraintName("Debits");
 
-            //modelBuilder.Entity<Document>()
-            //    .HasMany(c => c.Registries)
-            //    .WithOne(c => c.Document);
 
             modelBuilder.Entity<Registry>()
                 .HasOne(c => c.Document)
@@ -154,49 +124,83 @@ namespace FinancesApi.Data
                 .HasOne(c => c.Account)
                 .WithMany(c => c.Registries);
 
-            //modelBuilder.Entity<BranchOffice>()
-            //    .HasMany(c => c.Registries)
-            //    .WithOne(c => c.BranchOffice);
 
             modelBuilder.Entity<Registry>()
                 .HasOne(c => c.BranchOffice)
                 .WithMany(c => c.Registries);
 
-            //modelBuilder.Entity<Coin>()
-            //    .HasMany(c => c.Registries)
-            //    .WithOne(c => c.Coin);
-
-            modelBuilder.Entity<Registry>()
-                .HasOne(c => c.Coin)
-                .WithMany(c => c.Registries);
-
-            //modelBuilder.Entity<Client>()
-            //    .HasMany(c => c.Registries)
-            //    .WithOne(c => c.Client);
 
             modelBuilder.Entity<Registry>()
                 .HasOne(c => c.Client)
                 .WithMany(c => c.Registries);
 
-            //modelBuilder.Entity<Provider>()
-            //    .HasMany(c => c.Registries)
-            //    .WithOne(c => c.Provider);
 
             modelBuilder.Entity<Registry>()
                 .HasOne(c => c.Provider)
                 .WithMany(c => c.Registries);
 
-            //modelBuilder.Entity<AccountingAccount>()
-            //    .HasMany(c => c.Providers)
-            //    .WithOne(c => c.FatherAccount);
-
-            //modelBuilder.Entity<Accountant>()
-            //    .HasMany(c => c.Registries)
-            //    .WithOne(c => c.Accountant);
 
             modelBuilder.Entity<Registry>()
                 .HasOne(c => c.Accountant)
                 .WithMany(c => c.Registries);
+
+            //Commerce
+
+            modelBuilder.Entity<Item>()
+                .HasOne(c => c.Brand)
+                .WithMany(c => c.Items);
+
+            modelBuilder.Entity<Item>()
+                .HasOne(c => c.Product)
+                .WithMany(c => c.Items);
+
+            modelBuilder.Entity<SubGroup>()
+                .HasOne(c => c.Groups)
+                .WithMany(c => c.SubGroups);
+
+            modelBuilder.Entity<Family>()
+                .HasOne(c => c.SubGroups)
+                .WithMany(c => c.Families);
+
+            modelBuilder.Entity<Product>()
+                .HasOne(c => c.Family)
+                .WithMany(c => c.Products);
+
+            //branchofficeXCoin
+
+            modelBuilder.Entity<BranchOfficeXCoin>()
+                .HasOne(c => c.Coin)
+                .WithMany(c => c.BranchOfficeXCoins);
+
+            modelBuilder.Entity<BranchOfficeXCoin>()
+                .HasOne(c => c.BranchOffice)
+                .WithMany(c => c.BranchOfficeXCoins);
+
+            //ROles de controlador
+
+            modelBuilder.Entity<Permissions>()
+                .HasOne(c => c.Roles)
+                .WithMany(c=> c.permissions);
+
+            modelBuilder.Entity<Permissions>()
+                .HasOne(c => c.Endpoint)
+                .WithMany(c => c.Permissions);
+
+            modelBuilder.Entity<Endpoint>()
+                .HasOne(c => c.Request)
+                .WithMany(c => c.Endpoints);
+
+            modelBuilder.Entity<Endpoint>()
+                .HasOne(c => c.Controllers)
+                .WithMany(c => c.Endpoints);
+
+            //Rucs
+
+            modelBuilder.Entity<AccountingAccount>()
+                .HasOne(c => c.Rucs)
+                .WithMany(c => c.AccountingAccounts);
+
+
         }
 
 

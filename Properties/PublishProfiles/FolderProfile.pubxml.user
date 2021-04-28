@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\inetpub\wwwroot\Finanzas</_PublishTargetUrl>
+    <History>True|2021-04-27T17:16:12.5819288Z;True|2021-04-27T11:05:36.0648493-06:00;True|2021-04-23T10:13:02.2600652-06:00;</History>
+  </PropertyGroup>
+</Project>

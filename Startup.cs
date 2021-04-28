@@ -58,7 +58,7 @@ namespace FinancesApi
                     .AddNewtonsoftJson(options =>
                      options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore
                      );
-            services.AddIdentity<AplicationUser, IdentityRole>()
+            services.AddIdentity<AplicationUser, Roles>()
                 .AddEntityFrameworkStores<Context>()
                 .AddDefaultTokenProviders();
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

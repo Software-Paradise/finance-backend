@@ -6,6 +6,8 @@ using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 using FinancesApi.Models;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -19,20 +21,36 @@ namespace FinancesApi.Controllers
     public partial class AccountController : ControllerBase
     {
         private readonly UserManager<AplicationUser> _userManager;
+        private readonly RoleManager<Roles> _roleManager;
         private readonly SignInManager<AplicationUser> _signInManager;
         private readonly IConfiguration _configuration;
+
+
 
         public AccountController
         (
             UserManager<AplicationUser> userManager,
             SignInManager<AplicationUser> signInManager,
-            IConfiguration configuration
+            IConfiguration configuration,
+            RoleManager<Roles> roleManager
         )
         {
             _userManager = userManager;
             _signInManager = signInManager;
             this._configuration = configuration;
+            this._roleManager = roleManager;
         }
+
+        //verificar que usuario esta activo
+        //public AccountController
+        //(
+        //    UserManager<AplicationUser> userManager,
+        //    RoleManager<IdentityRole> roleManager
+        //)
+        //{
+        //    this._userManager = userManager;
+        //    this._roleManager = roleManager;
+        //}
 
         [Route("Create")]
         [HttpPost]
@@ -44,7 +62,9 @@ namespace FinancesApi.Controllers
                 var result = await _userManager.CreateAsync(user, model.Password);
                 if (result.Succeeded)
                 {
+                    
                     return BuildToken(model);
+
                 }
                 else
                 {
@@ -77,40 +97,66 @@ namespace FinancesApi.Controllers
         [Route("Login")]
         public async Task<IActionResult> Login([FromBody] UserInfo userInfo)
         {
-            if (ModelState.IsValid)
+            try
             {
-                var result = await _signInManager.PasswordSignInAsync(userInfo.Email, userInfo.Password, isPersistent: false, lockoutOnFailure: false);
-                if (result.Succeeded)
+
+
+                if (ModelState.IsValid)
                 {
-                    if (userInfo == null) 
+                    var result = await _signInManager.PasswordSignInAsync(userInfo.Email, userInfo.Password, isPersistent: false, lockoutOnFailure: false);
+                    if (result.Succeeded)
+                    {
+                        if (userInfo == null)
+                        {
+                            ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                            return BadRequest(ModelState);
+                        }
+
+                        //if (User.Identity.IsAuthenticated) 
+                        //{
+                        //    var r = new Roles();
+                        //    r.Name = "Accountant";
+                        //    await _roleManager.CreateAsync(r);
+                        //    var user = await _userManager.GetUserAsync(HttpContext.User);
+                        //    await _userManager.AddToRoleAsync(user, "Accountant");
+
+                        //}
+                        //else
+                        //{
+                        //    return BadRequest();
+                        //}
+                        return BuildToken(userInfo);
+                    }
+                    else
                     {
                         ModelState.AddModelError(string.Empty, "Invalid login attempt.");
                         return BadRequest(ModelState);
                     }
-                    return BuildToken(userInfo);
                 }
                 else
                 {
-                    ModelState.AddModelError(string.Empty, "Invalid login attempt.");
                     return BadRequest(ModelState);
                 }
             }
-            else
+            catch(Exception e)
             {
-                return BadRequest(ModelState);
+                return Ok(e);
             }
         }
+
 
         private IActionResult BuildToken(UserInfo userInfo)
         {
             var claims = new[]
             {
                 new Claim(JwtRegisteredClaimNames.UniqueName, userInfo.Email),
-                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                new Claim(ClaimTypes.Role,userInfo.Rol)
             };
 
-            //var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Secret"]));
-            //var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Secret"]));
+            //var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("hola"));
+            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var expiration = DateTime.UtcNow.AddHours(1);
 
@@ -118,8 +164,8 @@ namespace FinancesApi.Controllers
                issuer: "yourdomain.com",
                audience: "yourdomain.com",
                claims,
-               expires: expiration);/*,
-               signingCredentials: creds);*/
+               expires: expiration,
+               signingCredentials: creds);
 
             return Ok(new
             {
@@ -129,5 +175,7 @@ namespace FinancesApi.Controllers
             });
 
         }
+
+
     }
 }

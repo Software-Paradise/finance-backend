@@ -14,7 +14,7 @@ namespace FinancesApi.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.1.11")
+                .HasAnnotation("ProductVersion", "3.1.12")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             modelBuilder.Entity("FinancesApi.Models.Accountant", b =>
@@ -28,6 +28,27 @@ namespace FinancesApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Accountant");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Accounting.BranchOfficeXCoin", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int?>("BranchOfficeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CoinId")
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchOfficeId");
+
+                    b.HasIndex("CoinId");
+
+                    b.ToTable("BranchOfficeXCoins");
                 });
 
             modelBuilder.Entity("FinancesApi.Models.Accounting.PaymentRequest", b =>
@@ -58,9 +79,6 @@ namespace FinancesApi.Migrations
                     b.Property<string>("Account")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
-                    b.Property<int?>("CommerceId")
-                        .HasColumnType("int");
-
                     b.Property<int?>("FatherAccountId")
                         .HasColumnType("int");
 
@@ -76,11 +94,14 @@ namespace FinancesApi.Migrations
                     b.Property<string>("Notes")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
+                    b.Property<string>("RucsId")
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("CommerceId");
-
                     b.HasIndex("FatherAccountId");
+
+                    b.HasIndex("RucsId");
 
                     b.ToTable("AccountingAcount");
                 });
@@ -164,16 +185,25 @@ namespace FinancesApi.Migrations
                     b.Property<string>("Location")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
-                    b.Property<string>("RucsId")
-                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
-
                     b.HasKey("Id");
 
                     b.HasIndex("CityId");
 
-                    b.HasIndex("RucsId");
-
                     b.ToTable("BranchOffice");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Brand", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Brands");
                 });
 
             modelBuilder.Entity("FinancesApi.Models.City", b =>
@@ -220,6 +250,9 @@ namespace FinancesApi.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
+                    b.Property<string>("Symbol")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
                     b.HasKey("Id");
 
                     b.ToTable("Coin");
@@ -261,6 +294,20 @@ namespace FinancesApi.Migrations
                     b.ToTable("Company");
                 });
 
+            modelBuilder.Entity("FinancesApi.Models.Controller", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Controllers");
+                });
+
             modelBuilder.Entity("FinancesApi.Models.CounterPart", b =>
                 {
                     b.Property<string>("Id")
@@ -300,20 +347,170 @@ namespace FinancesApi.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
-                    b.Property<int>("AccountingAccountId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Description")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
-                    b.Property<string>("Effect")
+                    b.Property<DateTime>("date")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Document");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Endpoint", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Action")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<int>("ControllersId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RequestId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ControllersId");
+
+                    b.HasIndex("RequestId");
+
+                    b.ToTable("Endpoints");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Family", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<int>("SubGroupId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubGroupId");
+
+                    b.ToTable("Families");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Group", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AccountingAccountId");
+                    b.ToTable("Groups");
+                });
 
-                    b.ToTable("Document");
+            modelBuilder.Entity("FinancesApi.Models.Item", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("BrandId")
+                        .HasColumnType("int");
+
+                    b.Property<float>("Price")
+                        .HasColumnType("float");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BrandId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Item");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Kardex", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Create")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Modify")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<float>("Pirce")
+                        .HasColumnType("float");
+
+                    b.Property<float>("Quantity")
+                        .HasColumnType("float");
+
+                    b.Property<float>("Value")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
+
+                    b.ToTable("Kardices");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Permissions", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("EndpointId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RolesId")
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EndpointId");
+
+                    b.HasIndex("RolesId");
+
+                    b.ToTable("Permissions");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("FamilyId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId");
+
+                    b.ToTable("Products");
                 });
 
             modelBuilder.Entity("FinancesApi.Models.Provider", b =>
@@ -364,16 +561,13 @@ namespace FinancesApi.Migrations
                     b.Property<string>("AccountantId")
                         .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
+                    b.Property<string>("AplicationUserId")
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
+
                     b.Property<int?>("BranchOfficeId")
                         .HasColumnType("int");
 
                     b.Property<string>("ClientId")
-                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
-
-                    b.Property<int?>("CoinId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("CoinId1")
                         .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
                     b.Property<int>("Condition")
@@ -390,6 +584,9 @@ namespace FinancesApi.Migrations
 
                     b.Property<decimal>("ExchangeRate")
                         .HasColumnType("decimal(65,30)");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
 
                     b.Property<int?>("PaymentRequestId")
                         .HasColumnType("int");
@@ -409,11 +606,11 @@ namespace FinancesApi.Migrations
 
                     b.HasIndex("AccountantId");
 
+                    b.HasIndex("AplicationUserId");
+
                     b.HasIndex("BranchOfficeId");
 
                     b.HasIndex("ClientId");
-
-                    b.HasIndex("CoinId1");
 
                     b.HasIndex("DocumentId");
 
@@ -424,22 +621,57 @@ namespace FinancesApi.Migrations
                     b.ToTable("Registry");
                 });
 
+            modelBuilder.Entity("FinancesApi.Models.Request", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Requests");
+                });
+
             modelBuilder.Entity("FinancesApi.Models.Rucs", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
-                    b.Property<string>("BranchOfficeId")
-                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+                    b.Property<string>("AplicationUserId")
+                        .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
                     b.Property<string>("CompanyId")
                         .HasColumnType("varchar(255) CHARACTER SET utf8mb4");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AplicationUserId");
+
                     b.HasIndex("CompanyId");
 
                     b.ToTable("Rucs");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.SubGroup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("GroupId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GroupId");
+
+                    b.ToTable("SubGroups");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -449,6 +681,10 @@ namespace FinancesApi.Migrations
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
+                        .HasColumnType("longtext CHARACTER SET utf8mb4");
+
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
                         .HasColumnType("longtext CHARACTER SET utf8mb4");
 
                     b.Property<string>("Name")
@@ -466,6 +702,8 @@ namespace FinancesApi.Migrations
                         .HasName("RoleNameIndex");
 
                     b.ToTable("AspNetRoles");
+
+                    b.HasDiscriminator<string>("Discriminator").HasValue("IdentityRole");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -570,6 +808,24 @@ namespace FinancesApi.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
+            modelBuilder.Entity("FinancesApi.Models.Roles", b =>
+                {
+                    b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityRole");
+
+                    b.HasDiscriminator().HasValue("Roles");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Accounting.BranchOfficeXCoin", b =>
+                {
+                    b.HasOne("FinancesApi.Models.BranchOffice", "BranchOffice")
+                        .WithMany("BranchOfficeXCoins")
+                        .HasForeignKey("BranchOfficeId");
+
+                    b.HasOne("FinancesApi.Models.Coin", "Coin")
+                        .WithMany("BranchOfficeXCoins")
+                        .HasForeignKey("CoinId");
+                });
+
             modelBuilder.Entity("FinancesApi.Models.Accounting.PaymentRequest", b =>
                 {
                     b.HasOne("FinancesApi.Models.AccountingAccount", "FatherAccount")
@@ -579,14 +835,14 @@ namespace FinancesApi.Migrations
 
             modelBuilder.Entity("FinancesApi.Models.AccountingAccount", b =>
                 {
-                    b.HasOne("FinancesApi.Models.Commerce", "Commerce")
-                        .WithMany("AccountingAcounts")
-                        .HasForeignKey("CommerceId");
-
                     b.HasOne("FinancesApi.Models.AccountingAccount", "FatherAccount")
                         .WithMany("Childrens")
                         .HasForeignKey("FatherAccountId")
                         .HasConstraintName("Sons");
+
+                    b.HasOne("FinancesApi.Models.Rucs", "Rucs")
+                        .WithMany("AccountingAccounts")
+                        .HasForeignKey("RucsId");
                 });
 
             modelBuilder.Entity("FinancesApi.Models.BranchOffice", b =>
@@ -594,10 +850,6 @@ namespace FinancesApi.Migrations
                     b.HasOne("FinancesApi.Models.City", "City")
                         .WithMany("BranchOffices")
                         .HasForeignKey("CityId");
-
-                    b.HasOne("FinancesApi.Models.Rucs", "Rucs")
-                        .WithMany("BranchOffices")
-                        .HasForeignKey("RucsId");
                 });
 
             modelBuilder.Entity("FinancesApi.Models.City", b =>
@@ -638,11 +890,72 @@ namespace FinancesApi.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("FinancesApi.Models.Document", b =>
+            modelBuilder.Entity("FinancesApi.Models.Endpoint", b =>
                 {
-                    b.HasOne("FinancesApi.Models.AccountingAccount", "AccountingAccount")
-                        .WithMany("Documents")
-                        .HasForeignKey("AccountingAccountId")
+                    b.HasOne("FinancesApi.Models.Controller", "Controllers")
+                        .WithMany("Endpoints")
+                        .HasForeignKey("ControllersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FinancesApi.Models.Request", "Request")
+                        .WithMany("Endpoints")
+                        .HasForeignKey("RequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Family", b =>
+                {
+                    b.HasOne("FinancesApi.Models.SubGroup", "SubGroups")
+                        .WithMany("Families")
+                        .HasForeignKey("SubGroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Item", b =>
+                {
+                    b.HasOne("FinancesApi.Models.Brand", "Brand")
+                        .WithMany("Items")
+                        .HasForeignKey("BrandId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FinancesApi.Models.Product", "Product")
+                        .WithMany("Items")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Kardex", b =>
+                {
+                    b.HasOne("FinancesApi.Models.Item", null)
+                        .WithMany("Kardices")
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Permissions", b =>
+                {
+                    b.HasOne("FinancesApi.Models.Endpoint", "Endpoint")
+                        .WithMany("Permissions")
+                        .HasForeignKey("EndpointId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FinancesApi.Models.Roles", "Roles")
+                        .WithMany("permissions")
+                        .HasForeignKey("RolesId");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.Product", b =>
+                {
+                    b.HasOne("FinancesApi.Models.Family", "Family")
+                        .WithMany("Products")
+                        .HasForeignKey("FamilyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -673,6 +986,10 @@ namespace FinancesApi.Migrations
                         .WithMany("Registries")
                         .HasForeignKey("AccountantId");
 
+                    b.HasOne("FinancesApi.Models.AplicationUser", null)
+                        .WithMany("Registries")
+                        .HasForeignKey("AplicationUserId");
+
                     b.HasOne("FinancesApi.Models.BranchOffice", "BranchOffice")
                         .WithMany("Registries")
                         .HasForeignKey("BranchOfficeId");
@@ -680,10 +997,6 @@ namespace FinancesApi.Migrations
                     b.HasOne("FinancesApi.Models.Client", "Client")
                         .WithMany("Registries")
                         .HasForeignKey("ClientId");
-
-                    b.HasOne("FinancesApi.Models.Coin", "Coin")
-                        .WithMany("Registries")
-                        .HasForeignKey("CoinId1");
 
                     b.HasOne("FinancesApi.Models.Document", "Document")
                         .WithMany("Registries")
@@ -700,9 +1013,22 @@ namespace FinancesApi.Migrations
 
             modelBuilder.Entity("FinancesApi.Models.Rucs", b =>
                 {
+                    b.HasOne("FinancesApi.Models.AplicationUser", null)
+                        .WithMany("Rucs")
+                        .HasForeignKey("AplicationUserId");
+
                     b.HasOne("FinancesApi.Models.Company", "Company")
                         .WithMany("Rucs")
                         .HasForeignKey("CompanyId");
+                });
+
+            modelBuilder.Entity("FinancesApi.Models.SubGroup", b =>
+                {
+                    b.HasOne("FinancesApi.Models.Group", "Groups")
+                        .WithMany("SubGroups")
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

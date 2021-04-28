@@ -14,7 +14,7 @@ namespace FinancesApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public partial class CounterPartsController : ControllerBase
     {
         private readonly Context _context;
@@ -26,6 +26,7 @@ namespace FinancesApi.Controllers
 
         // GET: api/CounterParts
         [HttpGet]
+        //[Authorize(Roles = "Auxiliar,Administrador")]
         public async Task<ActionResult<IEnumerable<CounterPart>>> GetCounterPart()
         {
             return await _context.CounterPart.ToListAsync();
@@ -33,6 +34,7 @@ namespace FinancesApi.Controllers
 
         // GET: api/CounterParts/5
         [HttpGet("{id}")]
+        //[Authorize(Roles = "Auxiliar,Administrador")]
         public async Task<ActionResult<CounterPart>> GetCounterPart(string id)
         {
             var counterPart = await _context.CounterPart.FindAsync(id);
@@ -77,6 +79,7 @@ namespace FinancesApi.Controllers
 
         // POST: api/CounterParts
         [HttpPost]
+        //[Authorize(Roles = "Administrador")]
         public async Task<ActionResult<CounterPart>> PostCounterPart(CounterPart counterPart)
         {
             _context.CounterPart.Add(counterPart);

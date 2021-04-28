@@ -8,5 +8,7 @@ namespace FinancesApi.Models
 {
     public partial class AplicationUser: IdentityUser
     {
+        public virtual ICollection<Rucs> Rucs { get; set; }
+        public virtual ICollection<Registry> Registries { get; set; }
     }
 }

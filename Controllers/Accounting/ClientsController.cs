@@ -14,7 +14,7 @@ namespace FinancesApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public partial class ClientsController : ControllerBase
     {
         private readonly Context _context;
@@ -26,6 +26,7 @@ namespace FinancesApi.Controllers
 
         // GET: api/Clients
         [HttpGet]
+        //[Authorize(Roles = "Auxiliar,Administrador")]
         public async Task<ActionResult<IEnumerable<Client>>> GetClient()
         {
             return await _context.Client.ToListAsync();
@@ -33,6 +34,7 @@ namespace FinancesApi.Controllers
 
         // GET: api/Clients/5
         [HttpGet("{id}")]
+        //[Authorize(Roles = "Auxiliar,Administrador")]
         public async Task<ActionResult<Client>> GetClient(string id)
         {
             var client = await _context.Client.FindAsync(id);
@@ -77,6 +79,7 @@ namespace FinancesApi.Controllers
 
         // POST: api/Clients
         [HttpPost]
+        //[Authorize(Roles = "Administrador")]
         public async Task<ActionResult<Client>> PostClient(Client client)
         {
             _context.Client.Add(client);

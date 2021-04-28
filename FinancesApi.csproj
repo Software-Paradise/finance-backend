@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>netcoreapp3.1</TargetFramework>
+    <UserSecretsId>26296511-3882-4beb-9f4e-8a21890dc722</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,6 +24,7 @@
 
   <ItemGroup>
     <Folder Include="Controllers\Accounting\MasterDetails\" />
+    <Folder Include="Migrations\" />
   </ItemGroup>
 
   <ItemGroup>

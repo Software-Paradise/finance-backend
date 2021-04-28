@@ -9,26 +9,52 @@ using FinancesApi.Data;
 using FinancesApi.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using FinancesApi.Complements;
 
 namespace FinancesApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public partial class CoinsController : ControllerBase
     {
         private readonly Context _context;
+        private readonly UserManager<AplicationUser> _userManager;
 
-        public CoinsController(Context context)
+        public CoinsController
+        (
+            Context context,
+            UserManager<AplicationUser> userManager
+        )
         {
+            _userManager = userManager;
             _context = context;
         }
 
         // GET: api/Coins
         [HttpGet]
+        //[Authorize(Roles="Accountant")]
         public async Task<ActionResult<IEnumerable<Coin>>> GetCoin()
         {
+            //Conection conection = new Conection(_context);
+            //string req = Request.Method.ToString();
+            ////tienepermisos(_userManager.Users.First, "Coin", "GetCoin");
+            //if (User.Identity.IsAuthenticated)
+            //{
+                
+                //var us = _userManager.Users;
+                //var rol = await _userManager.GetRolesAsync(us.First());
+                //string role = rol.ToString();
+                //if (rol.Count > 0)
+                //{
+                //    if (conection.Verification(role, req) == true)
+                    //{
             return await _context.Coin.ToListAsync();
+                //    }
+                //}
+            //}
+            //return Unauthorized("The user has no permission to entry to this end point");
         }
 
         // GET: api/Coins/5

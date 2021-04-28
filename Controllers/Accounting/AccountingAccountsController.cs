@@ -25,25 +25,104 @@ namespace FinancesApi.Controllers
         }
 
         // GET: api/AccountingAccounts
+        //[HttpGet]
+        ////[Authorize(Roles= "Auxiliar,Administrador")]
+        //public async Task<ActionResult<IEnumerable<AccountingAccount>>> GetAccountingAcount()
+        //{
+        //    return await _context.AccountingAcount.OrderBy(q => q.Account).ToListAsync();
+        //}
+
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<AccountingAccount>>> GetAccountingAcount()
+        public async Task<ActionResult<PaginacionGenerica<AccountingAccount>>> GetAccountingAccount(
+            string buscar,
+            string orden="Id",
+            string Tipo_orden="ASC",
+            int pagina=1,
+            int registros=15)
         {
-            return await _context.AccountingAcount.OrderBy(q => q.Account).ToListAsync();
+            List<AccountingAccount> _accountingAccounts;
+            PaginacionGenerica<AccountingAccount> _paginadorAccount;
+
+            //filtro de busqueda
+            _accountingAccounts = _context.AccountingAcount.ToList();
+            if (!string.IsNullOrEmpty(buscar))
+            {
+                foreach(var item in buscar.Split(new char[] { ' ' },
+                    StringSplitOptions.RemoveEmptyEntries))
+                {
+                    _accountingAccounts = _accountingAccounts.Where(x => x.Account.Contains(item) ||
+                      x.Name.Contains(item)).ToList();
+                }
+            }
+
+            //ordenar por columnas
+            switch (orden)
+            {
+                //ordenar por ID
+                case "Id":
+                    if (Tipo_orden.ToLower() == "desc")
+                    {
+                        _accountingAccounts = _accountingAccounts.OrderByDescending(x => x.Id).ToList();
+                    }
+                    else if (Tipo_orden.ToLower()=="asc")
+                    {
+                        _accountingAccounts = _accountingAccounts.OrderBy(x => x.Id).ToList();
+                    }
+                    break;
+                    //agregar mas columnas
+
+                default:
+                    if (Tipo_orden.ToLower() == "desc")
+                    {
+                        _accountingAccounts = _accountingAccounts.OrderByDescending(x => x.Id).ToList();
+                    }
+                    else if (Tipo_orden.ToLower() == "asc")
+                    {
+                        _accountingAccounts = _accountingAccounts.OrderBy(x => x.Id).ToList();
+                    }
+                    break;
+            }
+            //sistema de paginacion
+            int _TotalRegistros = 0;
+            int _TotalPaginas = 0;
+            //numero total de registros
+            _TotalRegistros = _accountingAccounts.Count();
+            //obtener la pagina de registros de la tabla accountingaccount
+            _accountingAccounts = _accountingAccounts.Skip((pagina - 1) * registros).Take(registros).ToList();
+            //numero total de paginas
+            _TotalPaginas = (int)Math.Ceiling((double)_TotalRegistros / registros);
+            if (pagina > _TotalPaginas)
+            {
+                return BadRequest("Supero el numero maximo de paginas");
+            }
+            _paginadorAccount = new PaginacionGenerica<AccountingAccount>()
+            {
+                RegistrosPorPagina = registros,
+                TotalRegistros = _TotalRegistros,
+                TotalPaginas = _TotalPaginas,
+                PaginaActual = pagina,
+                BusquedaActual = buscar,
+                OrdenActual = orden,
+                TipoOrdenActual = Tipo_orden,
+                Resultado = _accountingAccounts
+            };
+            return _paginadorAccount;
         }
 
         // GET: api/AccountingAccounts/5
-        [HttpGet("{id}")] 
-        public async Task<ActionResult<AccountingAccount>> GetAccountingAccount(int id)
-        {
-            var accountingAccount = await _context.AccountingAcount.FindAsync(id);
+       // [HttpGet("{id}")]
+       ////[Authorize(Roles = "Auxiliar,Administrador")]
+       // public async Task<ActionResult<AccountingAccount>> GetAccountingAccount(int id)
+       // {
+       //     var accountingAccount = await _context.AccountingAcount.FindAsync(id);
 
-            if (accountingAccount == null)
-            {
-                return NotFound();
-            }
+       //     if (accountingAccount == null)
+       //     {
+       //         return NotFound();
+       //     }
 
-            return accountingAccount;
-        }
+       //     return accountingAccount;
+       // }
 
         // PUT: api/AccountingAccounts/5
         [HttpPut("{id}")]
@@ -72,11 +151,12 @@ namespace FinancesApi.Controllers
                 }
             }
 
-            return NoContent();
+            return Ok();
         }
 
         // POST: api/AccountingAccounts
         [HttpPost]
+        //[Authorize(Roles = "Administrador")]
         public async Task<ActionResult<AccountingAccount>> PostAccountingAccount(AccountingAccount accountingAccount)
         {
             _context.AccountingAcount.Add(accountingAccount);

@@ -11,6 +11,6 @@ namespace FinancesApi.Models
         public string Name { get; set; }
         public DateTime DateFounded { get; set; }
         public virtual Company Company { get; set; }
-        public virtual ICollection<AccountingAccount> AccountingAcounts { get; set; }
+        //public virtual ICollection<AccountingAccount> AccountingAcounts { get; set; }
     }
 }

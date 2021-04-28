@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
+﻿using FinancesApi.Models.Accounting;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,7 @@ namespace FinancesApi.Models
     {
         public string Id { get; set; }
         public string Name { get; set; }
-
-        public virtual ICollection<Registry> Registries { get; set; }
+        public string Symbol { get; set; }
+        public virtual ICollection<BranchOfficeXCoin> BranchOfficeXCoins { get; set; }
     }
 }

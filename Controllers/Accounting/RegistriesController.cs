@@ -9,12 +9,13 @@ using FinancesApi.Data;
 using FinancesApi.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using FinancesApi.Complements;
 
 namespace FinancesApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public partial class RegistriesController : ControllerBase
     {
         private readonly Context _context;
@@ -26,13 +27,26 @@ namespace FinancesApi.Controllers
 
         // GET: api/Registries
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Registry>>> GetRegistry()
+        //[Authorize(Roles = "Auxiliar,Administrador")]
+        public async Task<ActionResult<IEnumerable<Document>>> GetRegistry()
         {
-            return await _context.Registry.ToListAsync();
+            List<Document> lst = new List<Document>();
+            var reg = await _context.Document.ToListAsync();
+
+            foreach (Document documento in reg)
+            {
+                List<Registry> lstRegistries = _context.Registry.Where(x=> x.DocumentId == documento.Id).ToList();
+                documento.Registries = lstRegistries;
+                lst.Add(documento);
+            }
+
+
+            return lst;
         }
 
         // GET: api/Registries/5
         [HttpGet("{id}")]
+        //[Authorize(Roles = "Auxiliar,Administrador")]
         public async Task<ActionResult<Registry>> GetRegistry(int id)
         {
             var registry = await _context.Registry.FindAsync(id);
@@ -47,29 +61,37 @@ namespace FinancesApi.Controllers
 
         // PUT: api/Registries/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutRegistry(int id, Registry registry)
+        public async Task<IActionResult> PutRegistry(string id,[FromBody] RegConection regConection)
         {
-            if (id != registry.Id)
+
+            var d = regConection.Document;
+            var r = regConection.Registries;
+            //Document r = new Document();
+            regConection.Document.Id = id;
+            if (!id.Equals(regConection.Document.Id))
             {
                 return BadRequest();
             }
 
-            _context.Entry(registry).State = EntityState.Modified;
+            _context.Document.Update(d);
+            _context.Registry.UpdateRange(r);
+            //_context.Entry(registry).State = EntityState.Modified;
 
             try
             {
                 await _context.SaveChangesAsync();
+                return Ok("Cambios realizados"); 
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!RegistryExists(id))
-                {
+                //if (!RegistryExists(id))
+                //{
                     return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
+                //}
+                //else
+                //{
+                //    throw;
+                //}
             }
 
             return NoContent();
@@ -77,12 +99,20 @@ namespace FinancesApi.Controllers
 
         // POST: api/Registries
         [HttpPost]
-        public async Task<ActionResult<Registry>> PostRegistry(Registry registry)
+        //[Authorize(Roles = "Auxiliar,Administrador")]
+        public async Task<ActionResult<RegConection>> PostRegistry([FromBody] RegConection r)
         {
-            _context.Registry.Add(registry);
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction("GetRegistry", new { id = registry.Id }, registry);
+            _context.Document.Add(r.Document);
+            _context.Registry.AddRange(r.Registries);
+            try
+            {
+                await _context.SaveChangesAsync();
+                return Ok("Objeto creado con exito");
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
         }
 
         // DELETE: api/Registries/5

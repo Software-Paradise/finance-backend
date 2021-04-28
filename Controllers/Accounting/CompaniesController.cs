@@ -9,12 +9,13 @@ using FinancesApi.Data;
 using FinancesApi.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using FinancesApi.Complements;
 
 namespace FinancesApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public partial class CompaniesController : ControllerBase
     {
         private readonly Context _context;
@@ -28,7 +29,17 @@ namespace FinancesApi.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Company>>> GetCompany()
         {
-            return await _context.Company.ToListAsync();
+            List<Company> companies = new List<Company>();
+            var ruc = _context.Company.ToList();
+            foreach(Company company in ruc)
+            {
+                List<Rucs> rucs= _context.Rucs.Where(x => x.CompanyId == company.Id).ToList();
+                company.Rucs = rucs;
+
+                companies.Add(company);
+            }
+            return companies;
+            //return await _context.Company.ToListAsync();
         }
 
         // GET: api/Companies/5
@@ -77,26 +88,37 @@ namespace FinancesApi.Controllers
 
         // POST: api/Companies
         [HttpPost]
-        public async Task<ActionResult<Company>> PostCompany(Company company)
+        public async Task<ActionResult<CompConection>> PostCompany([FromBody]CompConection comp)
         {
-            _context.Company.Add(company);
+            _context.Company.Add(comp.company);
+            _context.Rucs.AddRange(comp.rucs);
             try
             {
                 await _context.SaveChangesAsync();
+                return Ok("Objeto Creado Con Exito");
             }
-            catch (DbUpdateException)
+            catch(Exception e)
             {
-                if (CompanyExists(company.Id))
-                {
-                    return Conflict();
-                }
-                else
-                {
-                    throw;
-                }
+                return BadRequest(e.Message);
             }
+            //_context.Company.Add(company);
+            //try
+            //{
+            //    await _context.SaveChangesAsync();
+            //}
+            //catch (DbUpdateException)
+            //{
+            //    if (CompanyExists(company.Id))
+            //    {
+            //        return Conflict();
+            //    }
+            //    else
+            //    {
+            //        throw;
+            //    }
+            //}
 
-            return CreatedAtAction("GetCompany", new { id = company.Id }, company);
+            //return CreatedAtAction("GetCompany", new { id = company.Id }, company);
         }
 
         // DELETE: api/Companies/5

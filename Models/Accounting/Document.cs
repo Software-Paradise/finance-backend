@@ -8,10 +8,8 @@ namespace FinancesApi.Models
     public partial class Document
     {
         public string Id { get; set; }
+        public DateTime date { get; set; }
         public string Description { get; set; }
-        public string Effect { get; set; }
-        public int AccountingAccountId { get; set; }
-        public virtual AccountingAccount AccountingAccount { get; set; }
         public virtual List<Registry> Registries { get; set; }
 
     }

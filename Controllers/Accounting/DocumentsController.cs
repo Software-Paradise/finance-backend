@@ -14,7 +14,7 @@ namespace FinancesApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    //[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public partial class DocumentsController : ControllerBase
     {
         private readonly Context _context;
@@ -25,10 +25,45 @@ namespace FinancesApi.Controllers
         }
 
         // GET: api/Documents
+        //[HttpGet]
+        //public async Task<ActionResult<IEnumerable<Document>>> GetDocument()
+        //{
+        //    return await _context.Document.ToListAsync();
+        //}
+
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Document>>> GetDocument()
+        public async Task<ActionResult<PaginacionGenerica<Document>>> GetDocument(
+            string buscar,
+            string orden = "Id",
+            string Tipo_orden = "ASC",
+            int pagina = 1,
+            int registros = 15)
         {
-            return await _context.Document.ToListAsync();
+            List<Document> _documents=_context.Document.ToList();
+            PaginacionGenerica<Document> _paginacionDocuments;
+
+            //paginacion
+            int _TotalRegistros = 0;
+            int _TotalPaginas = 0;
+            _TotalRegistros = _documents.Count();
+            _documents=_documents.Skip((pagina-1)*registros).Take(registros).ToList();
+            _TotalPaginas = (int)Math.Ceiling((double)_TotalRegistros / registros);
+            if (pagina > _TotalPaginas)
+            {
+                return BadRequest("Supero el numero maximo de paginas");
+            }
+            _paginacionDocuments = new PaginacionGenerica<Document>()
+            {
+                RegistrosPorPagina = registros,
+                TotalRegistros = _TotalRegistros,
+                TotalPaginas = _TotalPaginas,
+                PaginaActual = pagina,
+                BusquedaActual = buscar,
+                OrdenActual = orden,
+                TipoOrdenActual = Tipo_orden,
+                Resultado = _documents
+            };
+            return _paginacionDocuments;
         }
 
         // GET: api/Documents/5
